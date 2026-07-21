@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عمرك الآن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Cairo,sans-serif;background:linear-gradient(135deg,#0f766e,#2563eb);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{background:#ffffffee;backdrop-filter:blur(10px);padding:24px;border-radius:22px;max-width:420px;width:92%;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+h1{text-align:center}input,button{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px}
+button{margin-top:12px;background:#0f766e;color:#fff;border:none;cursor:pointer}
+#r{display:none;margin-top:16px;padding:16px;background:#eefaf7;border-radius:14px}
+small{text-align:center;display:block;margin-top:18px;color:#666}
+</style></head><body>
+<div class="card"><h1>🎂 عمرك الآن</h1>
+<input id="d" type="date">
+<button onclick="c()">احسب العمر</button>
+<div id="r"></div>
+<small>Developed by Mohamed Ali</small></div>
+<script>
+function c(){
+let v=document.getElementById('d').value;if(!v)return alert('اختر تاريخ الميلاد');
+let b=new Date(v),n=new Date();
+let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+let days=Math.floor((n-b)/86400000);
+document.getElementById('r').style.display='block';
+document.getElementById('r').innerHTML=`<h2>${y} سنة ${m} شهر ${d} يوم</h2>
+<p>إجمالي الأيام: ${days.toLocaleString('ar-EG')}</p>`;
+}
+</script></body></html>
